@@ -68,7 +68,15 @@
   .job-bottom { margin-top:2px; }
   `;
 
-  const ICON = `<svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>`;
+  function makeIcon() {
+    const NS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    const path = document.createElementNS(NS, "path");
+    path.setAttribute("d", "M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z");
+    svg.append(path);
+    return h("span", { style: "display:flex" }, svg);
+  }
 
   const S = {
     video: null,       // {id, url, list, shorts}
@@ -111,7 +119,7 @@
     const v = currentVideo();
     if (!v) { unmountButton(); closePanel(); return; }
     const row = ROW_SELECTORS.map((s) => document.querySelector(s)).find((el) => el && el.offsetParent !== null);
-    const wantFloat = !row;
+    const wantFloat = !row || S.forceFloat === v.id;
     const host = S.btnHost;
     if (host && host.isConnected && host.dataset.float === String(wantFloat) && (wantFloat || host.parentElement === row)) return;
     unmountButton();
@@ -122,12 +130,26 @@
     wrap.append(
       h("style", { text: CSS }),
       h("button", { class: "pill" + (wantFloat ? " float" : ""), title: "Download this video", onclick: togglePanel },
-        Object.assign(h("span", { style: "display:flex" }), { innerHTML: ICON }), "Download"));
+        makeIcon(), "Download"));
     root.append(wrap);
     (wantFloat ? document.body : row).append(hostEl);
     S.btnHost = hostEl;
+    if (!wantFloat) setTimeout(() => verifyVisible(v.id), 600);
   }
 
+  // YouTube hides action buttons it doesn't know about when the row is tight (narrow window).
+  // If ours can't actually be seen/clicked, use the floating button instead.
+  function verifyVisible(videoId) {
+    const el = S.btnHost;
+    if (!el || !el.isConnected || el.dataset.float === "true") return;
+    const r = el.getBoundingClientRect();
+    const hit = r.width > 0 ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+    const clipped = r.width === 0 || r.right > innerWidth || r.left < 0 || (hit !== el && !el.contains(hit));
+    if (clipped && S.forceFloat !== videoId) {
+      S.forceFloat = videoId;
+      mountButton();
+    }
+  }
   function onNavigate() {
     mountButton();
     if (S.open) loadInfo(); // panel left open while moving to another video
@@ -396,7 +418,11 @@
     if (!path.includes(S.panelHost) && !path.includes(S.btnHost)) closePanel();
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.open) closePanel(); }, true);
-  addEventListener("resize", () => S.open && positionPanel());
+  addEventListener("resize", () => {
+    if (S.open) positionPanel();
+    const v = currentVideo();
+    if (v) verifyVisible(v.id);
+  });
 
   // ---- keep the button alive across YouTube's SPA navigation ---------------------
   let timer = null;

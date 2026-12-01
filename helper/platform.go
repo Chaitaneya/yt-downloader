@@ -25,7 +25,7 @@ func reveal(path string) bool {
 		if st.IsDir() {
 			cmd = exec.Command("explorer", path)
 		} else {
-			cmd = exec.Command("explorer", "/select,"+path)
+			cmd = explorerSelect(path)
 		}
 	default:
 		dir := path

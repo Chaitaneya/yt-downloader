@@ -78,6 +78,7 @@ Run `Uninstall on Mac.command`, then remove the extension at `chrome://extension
 
 There is a `Install on Windows.bat` in the zip that does the same job. **It has not been tested on a real Windows PC yet.**
 If Windows says "Windows protected your PC", click *More info → Run anyway*.
+If a download then fails right away with a "VCRUNTIME140.dll" error, install the free [Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vs/17/release/vc_redist.x64.exe) and try again.
 
 ## How it works
 

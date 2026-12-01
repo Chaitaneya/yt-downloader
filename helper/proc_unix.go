@@ -16,3 +16,6 @@ func killTree(cmd *exec.Cmd) {
 		_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
 	}
 }
+
+// only used on Windows; see proc_windows.go
+func explorerSelect(path string) *exec.Cmd { return exec.Command("true") }

@@ -61,6 +61,10 @@ IF SOMETHING STOPS WORKING
   gear -> Cookies -> choose the browser you're signed in to YouTube with.
 
 
+- Windows only: if downloads fail instantly with a "VCRUNTIME140.dll" error, install the free
+  "Microsoft Visual C++ Redistributable (x64)" from https://aka.ms/vs/17/release/vc_redist.x64.exe
+
+
 REMOVING IT
 -----------
 Run "Uninstall on Mac.command" / "Uninstall on Windows.bat", then remove the extension
