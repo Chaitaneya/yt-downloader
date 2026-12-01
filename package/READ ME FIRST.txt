@@ -14,10 +14,12 @@ Unzip this folder somewhere (e.g. your Desktop). Keep all the files together.
 STEP 2 - RUN THE INSTALLER
 --------------------------
 MAC
-  Right-click "Install on Mac.command"  ->  Open  ->  Open.
-  (Use right-click the first time. Just double-clicking shows a warning, because
-   this isn't from the App Store. It's safe: you can read the file in any text editor.)
-  If Mac still refuses: System Settings -> Privacy & Security -> scroll down -> "Open Anyway".
+  Newer macOS versions often refuse to open this file by double-clicking. This way always works:
+    1. Open Terminal (press Cmd+Space, type Terminal, press Return)
+    2. Type   bash   then a SPACE (don't press Return yet)
+    3. Drag "Install on Mac.command" from Finder into the Terminal window
+    4. Press Return
+  (Or: double-click it once, then System Settings -> Privacy & Security -> scroll down -> "Open Anyway".)
 
 WINDOWS
   Double-click "Install on Windows.bat".

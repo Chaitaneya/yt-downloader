@@ -24,13 +24,17 @@ Download **[YT-Downloader.zip](https://github.com/Chaitaneya/yt-downloader/raw/m
 
 ### 2. Run the installer
 
-Inside the folder, **right-click `Install on Mac.command` → Open → Open**.
+Newer versions of macOS often block a plain double-click on this file ("can't be opened"). This way always works:
 
-> Use right-click the first time. A plain double-click shows a warning because the file isn't from the App Store.
-> If macOS still refuses: *System Settings → Privacy & Security → scroll down → Open Anyway*.
+1. Open **Terminal** (press `Cmd + Space`, type `Terminal`, press Return)
+2. Type `bash` and then **a space**. Don't press Return yet
+3. Drag **`Install on Mac.command`** from Finder into the Terminal window. Its path appears after `bash`
+4. Press **Return**
 
-A Terminal window downloads a few things (about 150 MB) and ends with a green **✅ Almost done**.
-This also makes the helper start by itself every time you log in, so you only do this once.
+A few things download (about 150 MB), and it ends with a green **✅ Almost done**.
+The helper then starts by itself every time you log in, so you only do this once.
+
+<sub>Prefer clicking? Double-click the file once, then open *System Settings → Privacy & Security*, scroll down and press **Open Anyway** next to the message about it.</sub>
 
 ### 3. Add the extension to Chrome
 
@@ -59,7 +63,7 @@ Files are saved in your **Downloads → YouTube** folder. Click the extension's 
 
 | What you see | What to do |
 |---|---|
-| "The helper isn't running" | Run `Install on Mac.command` again (it's safe to repeat), or restart your Mac |
+| "The helper isn't running" | Run the installer again (step 2 — it's safe to repeat), or restart your Mac |
 | A download that used to work now fails | Click the extension icon → ⚙︎ → **Update engine**. YouTube changes often and this fixes most problems |
 | "Sign in to confirm you're not a bot", or an age-restricted video | Extension icon → ⚙︎ → **Cookies** → pick the browser you're signed in to YouTube with |
 | No Download button | A floating **Download** button appears bottom-right if YouTube moves things around. Refresh the page |
