@@ -21,5 +21,5 @@ cp -R extension "$OUT/extension"
 chmod +x "$OUT"/*.command "$OUT"/files/helper-mac-*
 
 # zip with -X so no extra Mac metadata; keeps the executable bits
-(cd dist && zip -qr -X YT-Downloader.zip YT-Downloader)
+(cd dist && zip -qr -X YT-Downloader.zip YT-Downloader && rm -rf YT-Downloader)
 echo "Done: dist/YT-Downloader.zip ($(du -h dist/YT-Downloader.zip | cut -f1))"
