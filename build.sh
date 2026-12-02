@@ -3,8 +3,9 @@
 #   ./build.sh            (needs Go: https://go.dev/dl)
 set -euo pipefail
 cd "$(dirname "$0")"
+command -v go >/dev/null || { echo "Go is required: https://go.dev/dl  (or: brew install go)"; exit 1; }
 OUT=dist/YT-Downloader
-rm -rf dist && mkdir -p "$OUT/files"
+mkdir -p dist && rm -rf "$OUT" && mkdir -p "$OUT/files"   # the old zip is only replaced at the very end
 
 echo "Compiling helper for Mac (Apple Silicon + Intel) and Windows…"
 build() { # os arch outfile [extra ldflags]
@@ -21,5 +22,5 @@ cp -R extension "$OUT/extension"
 chmod +x "$OUT"/*.command "$OUT"/files/helper-mac-*
 
 # zip with -X so no extra Mac metadata; keeps the executable bits
-(cd dist && zip -qr -X YT-Downloader.zip YT-Downloader && rm -rf YT-Downloader)
+(cd dist && rm -f YT-Downloader.zip && zip -qr -X YT-Downloader.zip YT-Downloader && rm -rf YT-Downloader)
 echo "Done: dist/YT-Downloader.zip ($(du -h dist/YT-Downloader.zip | cut -f1))"

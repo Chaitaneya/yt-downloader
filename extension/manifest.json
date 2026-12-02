@@ -6,7 +6,8 @@
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA8Lpm+7IqSEUNGVd5jCEySkb8j58SbFLok/Rei0GI7ukAF1MSR9W1JawB2hA8WPyxPPENoqT4KJf0nVzzMbBm3PRL2mXpJITOAmJsaKa7WNqMBZYbHnVMNiKtqv9SftNLoIxd4c4qd0dXoUUQpU5ty/jMN+pYDWd3F35LzN25QPlGiq3itEW1MpluFcvdtrM4GLcOh+3oey1FowboDlaItMAgebH7ZdI7B0mi4NYbzBoGMHigPV+SheIE1jjpaXgM+1dlrhhZtpn+adTw4/JBawR2seMMid9wVXlUbmxoqay4Z3HbAufTcbjpzKbuwEggIlAr3g2CBjCtSe0VfANIbwIDAQAB",
   "permissions": [
     "storage",
-    "contextMenus"
+    "contextMenus",
+    "notifications"
   ],
   "host_permissions": [
     "http://127.0.0.1:9477/*"

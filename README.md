@@ -9,6 +9,7 @@ A Chrome extension that puts a **Download** button under every YouTube video.
 - 📋 **Playlists**, and optional **SponsorBlock** (skips sponsor segments)
 - 🖱️ Right-click any YouTube link → *Download audio / video*
 - ⌨️ Shortcuts: `Alt+Shift+A` (audio) and `Alt+Shift+V` (video)
+- 🔔 A notification and an on-page message tell you the moment a download starts (or if it can't)
 
 Everything runs **on your own computer**. Nothing is uploaded anywhere and there is no account.
 
@@ -66,6 +67,7 @@ Files are saved in your **Downloads → YouTube** folder. Click the extension's 
 | "The helper isn't running" | Run the installer again (step 2 — it's safe to repeat), or restart your Mac |
 | A download that used to work now fails | Click the extension icon → ⚙︎ → **Update engine**. YouTube changes often and this fixes most problems |
 | "Sign in to confirm you're not a bot", or an age-restricted video | Extension icon → ⚙︎ → **Cookies** → pick the browser you're signed in to YouTube with |
+| No "download started" notification | The on-page message always shows. For the system one on Mac: *System Settings → Notifications → Google Chrome* → allow notifications |
 | No Download button | A floating **Download** button appears bottom-right if YouTube moves things around. Refresh the page |
 
 ## Uninstall

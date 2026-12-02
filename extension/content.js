@@ -2,7 +2,7 @@
 (() => {
   if (window.__ytdlLoaded) return;
   window.__ytdlLoaded = true;
-  const { api, h, getPrefs, setPrefs, fmtSize, fmtTime, parseTime, isActive, jobRow, errorText } = YTDL;
+  const { api, labelFor, h, getPrefs, setPrefs, fmtSize, fmtTime, parseTime, isActive, jobRow, errorText } = YTDL;
 
   // Where the button goes on the watch page (YouTube changes this markup now and then).
   // If none match we fall back to a floating button, so it always works.
@@ -92,6 +92,43 @@
     refs: {},
   };
 
+  // ---- toast ("Download started") --------------------------------------------------
+  let toastTimer = null;
+  function showToast(title, text, kind = "ok") {
+    let host = document.getElementById("ytdl-toast-host");
+    if (!host) {
+      host = h("div", { id: "ytdl-toast-host" });
+      host.attachShadow({ mode: "open" }).append(
+        h("style", { text: `
+          .toast { position:fixed; left:24px; bottom:24px; z-index:2147483647; max-width:360px; padding:12px 16px 12px 14px;
+            display:flex; gap:12px; align-items:center; border-radius:12px; background:#212121; color:#f1f1f1;
+            font:13px/1.35 Roboto,"Segoe UI",system-ui,sans-serif; box-shadow:0 6px 24px rgba(0,0,0,.45);
+            border:1px solid rgba(255,255,255,.12); transition:opacity .25s, transform .25s; }
+          .toast.hide { opacity:0; transform:translateY(8px); }
+          .dot { flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center; font-size:15px; font-weight:700; background:#2e7d32; }
+          .toast.error .dot { background:#d93025; }
+          b { display:block; font-size:14px; }
+          span { color:#bbb; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:280px; }
+        ` }),
+        h("div", { class: "toast hide" }, h("div", { class: "dot" }), h("div", {}, h("b"), h("span"))));
+      document.body.append(host);
+    }
+    const root = host.shadowRoot, box = root.querySelector(".toast");
+    root.querySelector(".dot").textContent = kind === "error" ? "!" : "↓";
+    root.querySelector("b").textContent = title;
+    root.querySelector("span").textContent = text || "";
+    box.classList.toggle("error", kind === "error");
+    requestAnimationFrame(() => box.classList.remove("hide"));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => box.classList.add("hide"), kind === "error" ? 6000 : 3800);
+  }
+
+  try {
+    chrome.runtime.onMessage.addListener((msg) => {
+      if (msg && msg.type === "toast") showToast(msg.title, msg.text, msg.kind);
+    });
+  } catch (e) { /* extension was reloaded; page needs a refresh */ }
+
   // ---- which video are we on? ------------------------------------------------
   function currentVideo() {
     const u = new URL(location.href);
@@ -142,6 +179,8 @@
   function verifyVisible(videoId) {
     const el = S.btnHost;
     if (!el || !el.isConnected || el.dataset.float === "true") return;
+    // layout isn't meaningful in a background tab or a zero-size window; re-check when it's shown
+    if (document.visibilityState !== "visible" || !innerWidth || !innerHeight) return;
     const r = el.getBoundingClientRect();
     const hit = r.width > 0 ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
     const clipped = r.width === 0 || r.right > innerWidth || r.left < 0 || (hit !== el && !el.contains(hit));
@@ -354,8 +393,13 @@
       sub_lang: R.subs.value || (mode === "subs" ? defaultSubLang() : ""),
     };
     const r = await api("/download", body);
-    if (r.error) { R.msg.textContent = errorText(r.error); return; }
+    if (r.error) {
+      R.msg.textContent = errorText(r.error);
+      showToast("Couldn't start the download", errorText(r.error), "error");
+      return;
+    }
     S.mine.add(r.id);
+    showToast("Download started", `${labelFor(body)} · ${body.title || "YouTube video"}`);
     pollJobs();
   }
 
@@ -418,6 +462,10 @@
     if (!path.includes(S.panelHost) && !path.includes(S.btnHost)) closePanel();
   }, true);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.open) closePanel(); }, true);
+  document.addEventListener("visibilitychange", () => {
+    const v = currentVideo();
+    if (v && document.visibilityState === "visible") setTimeout(() => verifyVisible(v.id), 600);
+  });
   addEventListener("resize", () => {
     if (S.open) positionPanel();
     const v = currentVideo();

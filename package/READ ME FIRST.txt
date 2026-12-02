@@ -49,6 +49,8 @@ Pick Video or Audio, pick the quality, press the big Download button.
 Files are saved to  Downloads / YouTube.
 Click the extension's toolbar icon to see progress, open the folder, or change settings.
 
+You get a message on the page (and a desktop notification) the moment a download starts.
+
 Tip: right-click any YouTube link and choose "Download audio" / "Download video".
 
 

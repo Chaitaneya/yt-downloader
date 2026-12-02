@@ -68,6 +68,16 @@ const YTDL = (() => {
     return str.split(":").reduce((acc, p) => acc * 60 + parseFloat(p), 0);
   }
 
+  // "MP4 · 1080p", "MP3 · 192 kbps", ... for a /download request body
+  function labelFor(b) {
+    if (b.mode === "video") return "MP4 · " + (b.height ? `${b.height}p` : "best") + (b.start != null || b.end != null ? " (clip)" : "");
+    if (b.mode === "audio") {
+      const f = (b.audio_format || "mp3").toLowerCase();
+      return f.toUpperCase() + (f === "mp3" ? ` · ${b.bitrate || 192} kbps` : "") + (b.start != null || b.end != null ? " (clip)" : "");
+    }
+    return b.mode === "subs" ? "Subtitles" : "Thumbnail";
+  }
+
   const isActive = (j) => ["queued", "downloading", "processing"].includes(j.status);
 
   function jobStatusText(j) {
@@ -108,5 +118,5 @@ const YTDL = (() => {
     : e === "reload" ? "Extension was updated — refresh this page."
     : e;
 
-  return { api, getPrefs, setPrefs, h, fmtSize, fmtTime, parseTime, isActive, jobRow, jobStatusText, errorText, DEFAULT_PREFS };
+  return { api, labelFor, getPrefs, setPrefs, h, fmtSize, fmtTime, parseTime, isActive, jobRow, jobStatusText, errorText, DEFAULT_PREFS };
 })();
